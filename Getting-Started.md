@@ -9,15 +9,15 @@ sudo apt install build-essential nasm clang cmake libelf-dev ncurses-dev docbook
 git clone --depth 200 --recursive git@github.com:mars-research/lvd-linux.git
 ```
 #### Configure the kernel
-    - cd back into xcap
-    - call `make menuconfig`
-    - Turn the following on:
-        - private data pools (Processor type and features-->Private data pool to use with LCDs)
-    - Make sure you turn the following things off:
-        - Stack Protectors (menu-->General Setup-->Stack Protector buffer overflow detection (set to "none"))
-        - Tracers (main menu-->Kernel Hacking-->Tracers)
-        - (not sure if these need to be turned off, but I did cuz the instructions did)
-        - If you want to be clear on versions, go to menu-->General Setup-->local versions and give your kernel a name like "lvd" or something. That will suffix it onto your build files
+- cd back into lvd-linux
+- call `make menuconfig`
+- Turn the following on:
+    - private data pools (Processor type and features-->Private data pool to use with LCDs)
+- Make sure you turn the following things off:
+    - Stack Protectors (menu-->General Setup-->Stack Protector buffer overflow detection (set to "none"))
+    - Tracers (main menu-->Kernel Hacking-->Tracers)
+    - (not sure if these need to be turned off, but I did cuz the instructions did)
+    - If you want to be clear on versions, go to menu-->General Setup-->local versions and give your kernel a name like "lvd" or something. That will suffix it onto your build files
     
 3. Build and install the kernel
     - It should be as simple as `make && make modules-install && make install`
